@@ -3,6 +3,8 @@ package ru.hogwarts.school.model;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import java.util.Collection;
 
 @Entity
 public class Faculty {
@@ -44,5 +46,16 @@ public class Faculty {
 
     public void setColor(String color) {
         this.color = color;
+    }
+
+    @OneToMany(mappedBy = "faculty")
+    private Collection<Student> students;
+
+    public Collection<Student> getStudents() {
+        return students;
+    }
+
+    public void setStudents(Collection<Student> students) {
+        this.students = students;
     }
 }

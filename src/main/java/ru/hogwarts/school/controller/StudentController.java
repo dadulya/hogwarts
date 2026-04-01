@@ -106,4 +106,19 @@ public class StudentController {
             is.transferTo(os);
         }
     }
+
+    @GetMapping("/count")
+    public long getCount() {
+        return studentService.getStudentsCount();
+    }
+
+    @GetMapping("/average-age")
+    public double getAverageAge() {
+        return studentService.getAverageAge();
+    }
+
+    @GetMapping("/last-five")
+    public List<Student> getLastFiveStudents() {
+        return studentService.getLastFiveStudents();
+    }
 }

@@ -2,6 +2,8 @@ package ru.hogwarts.school.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import ru.hogwarts.school.model.Avatar;
@@ -87,5 +89,23 @@ public class StudentService {
     public Avatar findAvatar(Long studentId) {
         return avatarRepository.findByStudentId(studentId)
                 .orElseThrow();
+    }
+
+
+    public long getStudentsCount() {
+        return studentRepository.getStudentsCount();
+    }
+
+    public double getAverageAge() {
+        Double avg = studentRepository.getAverageAge();
+        return avg == null ? 0.0 : avg;
+    }
+
+    public List<Student> getLastFiveStudents() {
+        return studentRepository.findLastFiveStudents();
+    }
+
+    public Page<Avatar> getAllAvatars(int page, int size) {
+        return avatarRepository.findAll(PageRequest.of(page, size));
     }
 }

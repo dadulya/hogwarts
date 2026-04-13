@@ -19,11 +19,15 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 @Service
 public class StudentService {
 
     private final StudentRepository studentRepository;
     private final AvatarRepository avatarRepository;
+    private static final Logger logger = LoggerFactory.getLogger(StudentService.class);
 
     @Autowired
     public StudentService(StudentRepository studentRepository,
@@ -31,14 +35,25 @@ public class StudentService {
         this.studentRepository = studentRepository;
         this.avatarRepository = avatarRepository;
     }
-
     public Student createStudent(Student student) {
+        logger.info("Was invoked method for create student");
         return studentRepository.save(student);
     }
 
     public Optional<Student> getStudent(Long id) {
-        return studentRepository.findById(id);
+        logger.info("Was invoked method for get student");
+        logger.debug("Getting student with id = " + id);
+
+        Optional<Student> student = studentRepository.findById(id);
+
+        if (student.isEmpty()) {
+            logger.warn("Student not found, id = " + id);
+            logger.error("There is no student with id = " + id);
+        }
+
+        return student;
     }
+
 
     public Student updateStudent(Student student) {
         return studentRepository.save(student);

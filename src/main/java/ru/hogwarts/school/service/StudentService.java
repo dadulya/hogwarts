@@ -7,6 +7,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import ru.hogwarts.school.model.Avatar;
+import ru.hogwarts.school.model.Faculty;
 import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.repository.AvatarRepository;
 import ru.hogwarts.school.repository.StudentRepository;
@@ -18,9 +19,13 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+
 
 @Service
 public class StudentService {
@@ -111,10 +116,6 @@ public class StudentService {
         return studentRepository.getStudentsCount();
     }
 
-    public double getAverageAge() {
-        Double avg = studentRepository.getAverageAge();
-        return avg == null ? 0.0 : avg;
-    }
 
     public List<Student> getLastFiveStudents() {
         return studentRepository.findLastFiveStudents();
@@ -122,5 +123,30 @@ public class StudentService {
 
     public Page<Avatar> getAllAvatars(int page, int size) {
         return avatarRepository.findAll(PageRequest.of(page, size));
+    }
+
+    public List<String> getStudentsNamesStartsWithA() {
+        return studentRepository.findAll()
+                .stream()
+                .map(Student::getName)
+                .map(String::toUpperCase)
+                .filter(name -> name.startsWith("A"))
+                .sorted()
+                .collect(Collectors.toList());
+    }
+
+    public double getAverageAge() {
+        return studentRepository.findAll()
+                .stream()
+                .mapToInt(Student::getAge)
+                .average()
+                .orElse(0);
+    }
+
+    public int getSum() {
+        return Stream.iterate(1, a -> a + 1)
+                .parallel()
+                .limit(1_000_000)
+                .reduce(0, Integer::sum);
     }
 }

@@ -44,4 +44,10 @@ public class FacultyController {
     public Collection<Student> getStudents(@PathVariable Long id) {
         return facultyService.getFaculty(id).get().getStudents();
     }
+
+    @GetMapping("/longest-name")
+    public String getLongestFacultyName() {
+        return facultyService.getLongestFacultyName();
+    }
+
 }

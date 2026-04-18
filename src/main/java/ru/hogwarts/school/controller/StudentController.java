@@ -112,13 +112,26 @@ public class StudentController {
         return studentService.getStudentsCount();
     }
 
-    @GetMapping("/average-age")
-    public double getAverageAge() {
-        return studentService.getAverageAge();
-    }
 
     @GetMapping("/last-five")
     public List<Student> getLastFiveStudents() {
         return studentService.getLastFiveStudents();
     }
+
+    @GetMapping("/names-a")
+    public List<String> getStudentsNamesStartsWithA() {
+        return studentService.getStudentsNamesStartsWithA();
+    }
+
+    @GetMapping("/average-age")
+    public double getAverageAge() {
+        return studentService.getAverageAge();
+    }
+
+    @GetMapping("/sum")
+    public int getSum() {
+        return studentService.getSum();
+    }
+
+
 }

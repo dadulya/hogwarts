@@ -149,4 +149,8 @@ public class StudentService {
                 .limit(1_000_000)
                 .reduce(0, Integer::sum);
     }
+
+    public List<Student> getAllStudents() {
+        return studentRepository.findAll();
+    }
 }
